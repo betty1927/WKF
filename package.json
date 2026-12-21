@@ -1,0 +1,12 @@
+{
+  "name": "wendem-kalid-foundation-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bilingual (English and Amharic) website for Wendem Kalid Migbare Senay Foundation",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "start": "node dev-server.js",
+    "check": "node scripts/site-audit.js",
+    "backup": "powershell -ExecutionPolicy Bypass -File scripts/backup.ps1"
+  }
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Wendem Kalid Migbare Senay Foundation Logo Mark">
+  <defs>
+    <linearGradient id="wkfGreenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#129447"/>
+      <stop offset="100%" stop-color="#0A5E2B"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer badge -->
+  <circle cx="60" cy="60" r="56" fill="url(#wkfGreenGrad)" stroke="#EAB308" stroke-width="4"/>
+  <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+  <!-- Stylized K + helping hand clasp motif inspired by official WKF emblem -->
+  <path d="M31 32 H44 V56 L66 32 H83 L59 58 L86 88 H68 L44 61 V88 H31 Z" fill="#FFFFFF"/>
+  <!-- Helping hand arc clasping upward in warm gold -->
+  <path d="M62 60 C68 52, 82 50, 89 56 C92 59, 91 65, 86 67 C80 69, 73 66, 68 70" fill="none" stroke="#FACC15" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="77" cy="42" r="6" fill="#FACC15"/>
+</svg>

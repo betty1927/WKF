@@ -1,0 +1,10 @@
+# Raw high-resolution source archive (~800 MB) and generated backups
+WKF Website/
+backups/
+*.zip
+
+# Dependencies and OS artifacts
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini

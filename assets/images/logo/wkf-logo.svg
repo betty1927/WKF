@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" role="img" aria-label="Wendem Kalid Migbare Senay Foundation">
+  <defs>
+    <linearGradient id="wkfLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#129447"/>
+      <stop offset="100%" stop-color="#0A5E2B"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(8,8)">
+    <circle cx="42" cy="42" r="40" fill="url(#wkfLogoGrad)" stroke="#EAB308" stroke-width="3"/>
+    <path d="M21 22 H30 V39 L46 22 H59 L41 41 L61 62 H48 L30 43 V62 H21 Z" fill="#FFFFFF"/>
+    <path d="M44 42 C49 36, 59 35, 64 39 C66 42, 65 46, 61 48 C57 49, 52 47, 48 50" fill="none" stroke="#FACC15" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="55" cy="29" r="4.2" fill="#FACC15"/>
+  </g>
+  <text x="106" y="42" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="800" fill="#0E7C3A">WENDEM KALID</text>
+  <text x="106" y="65" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="14" font-weight="600" fill="#334155">Migbare Senay Foundation</text>
+  <text x="106" y="84" font-family="Noto Sans Ethiopic, sans-serif" font-size="13" font-weight="600" fill="#0A5E2B">ወንድም ካሊድ ምግባረ ሰናይ ፋውንዴሽን</text>
+</svg>
