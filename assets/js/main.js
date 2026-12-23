@@ -98,32 +98,59 @@
   }
 
   /* ------------------------------------------------------------------------
-     Mobile Hamburger Menu
+     Mobile Hamburger Menu & Backdrop
      ------------------------------------------------------------------------ */
   function initMobileNav() {
     const burger = document.getElementById('nav-burger');
     const drawer = document.getElementById('nav-desktop');
     if (!burger || !drawer) return;
 
+    const backdrop = document.createElement('div');
+    backdrop.className = 'nav-backdrop';
+    backdrop.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(backdrop);
+
+    function closeSubmenus() {
+      drawer.querySelectorAll('.nav-item.is-open').forEach((item) => {
+        item.classList.remove('is-open');
+        item.querySelector('.nav-sub-toggle')?.setAttribute('aria-expanded', 'false');
+      });
+    }
+
     function setOpen(open) {
       drawer.classList.toggle('is-open', open);
+      burger.classList.toggle('is-open', open);
+      backdrop.classList.toggle('is-open', open);
+      document.body.classList.toggle('nav-open', open);
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!open) closeSubmenus();
     }
 
     burger.addEventListener('click', () => {
       setOpen(!drawer.classList.contains('is-open'));
     });
 
+    backdrop.addEventListener('click', () => {
+      setOpen(false);
+    });
+
+    // Close drawer when tapping any navigation or CTA link inside it
+    drawer.querySelectorAll('a[href]').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (drawer.classList.contains('is-open')) {
+          setOpen(false);
+        }
+      });
+    });
+
     // Grouped submenu toggles
     drawer.querySelectorAll('.nav-sub-toggle').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
+        e.stopPropagation();
         const item = btn.closest('.nav-item');
         const wasOpen = item.classList.contains('is-open');
-        drawer.querySelectorAll('.nav-item.is-open').forEach((other) => {
-          other.classList.remove('is-open');
-          other.querySelector('.nav-sub-toggle')?.setAttribute('aria-expanded', 'false');
-        });
+        closeSubmenus();
         if (!wasOpen) {
           item.classList.add('is-open');
           btn.setAttribute('aria-expanded', 'true');
@@ -131,12 +158,15 @@
       });
     });
 
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1120 && drawer.classList.contains('is-open')) {
+        setOpen(false);
+      }
+    });
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        drawer.querySelectorAll('.nav-item.is-open').forEach((item) => {
-          item.classList.remove('is-open');
-          item.querySelector('.nav-sub-toggle')?.setAttribute('aria-expanded', 'false');
-        });
+        closeSubmenus();
         if (drawer.classList.contains('is-open')) {
           setOpen(false);
           burger.focus();
@@ -146,10 +176,7 @@
 
     document.addEventListener('click', (e) => {
       if (!drawer.contains(e.target) && !burger.contains(e.target)) {
-        drawer.querySelectorAll('.nav-item.is-open').forEach((item) => {
-          item.classList.remove('is-open');
-          item.querySelector('.nav-sub-toggle')?.setAttribute('aria-expanded', 'false');
-        });
+        closeSubmenus();
         if (drawer.classList.contains('is-open')) {
           setOpen(false);
         }
@@ -241,6 +268,7 @@
     if (!modal) return;
     updateLightboxContent();
     modal.classList.add('is-open');
+    document.body.classList.add('lightbox-open');
     document.body.style.overflow = 'hidden';
     const closeBtn = modal.querySelector('.lightbox__close');
     if (closeBtn) closeBtn.focus();
@@ -271,6 +299,7 @@
     const modal = document.getElementById('gallery-lightbox');
     if (!modal) return;
     modal.classList.remove('is-open');
+    document.body.classList.remove('lightbox-open');
     document.body.style.overflow = '';
     lightboxIndex = -1;
     if (lastFocusedTrigger) {
@@ -307,6 +336,26 @@
         lightboxIndex = (lightboxIndex + 1) % list.length;
         updateLightboxContent();
       });
+      // Touch swipe navigation inside lightbox on mobile
+      const imgWrap = modal.querySelector('.lightbox__img-wrap');
+      if (imgWrap) {
+        let touchStartX = 0;
+        let touchStartY = 0;
+        imgWrap.addEventListener('touchstart', (e) => {
+          if (e.touches.length !== 1) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+        imgWrap.addEventListener('touchend', (e) => {
+          if (!e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            if (dx < 0) modal.querySelector('#lb-next')?.click();
+            else modal.querySelector('#lb-prev')?.click();
+          }
+        }, { passive: true });
+      }
       document.addEventListener('keydown', (e) => {
         if (!modal.classList.contains('is-open')) return;
         if (e.key === 'Escape') closeLightbox();
@@ -347,10 +396,17 @@
         const pct = ((clientX - rect.left) / rect.width) * 100;
         sync(pct);
       };
-      box.addEventListener('pointerdown', (e) => {
+      const startDrag = (e) => {
         dragging = true;
-        box.setPointerCapture?.(e.pointerId);
+        if (e.pointerId !== undefined) {
+          try { box.setPointerCapture(e.pointerId); } catch (_) {}
+        }
         updateFromClientX(e.clientX);
+      };
+      box.addEventListener('pointerdown', startDrag);
+      handle.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        startDrag(e);
       });
       box.addEventListener('pointermove', (e) => {
         if (dragging) updateFromClientX(e.clientX);
@@ -366,13 +422,20 @@
      Forms, Donation Tiers & Clipboard Copy
      ------------------------------------------------------------------------ */
   function initFormsAndDonate() {
-    // Program prefill on Donate page
+    // Program prefill on Donate page (syncs impact selector & confirmation form)
     const progSelect = document.getElementById('don-program');
+    const cfProgSelect = document.getElementById('cf-program');
     if (progSelect) {
       const prog = new URLSearchParams(window.location.search).get('program');
       if (prog) {
         const opt = Array.from(progSelect.options).find((o) => o.value === prog);
         if (opt) progSelect.value = prog;
+      }
+      if (cfProgSelect) {
+        cfProgSelect.value = progSelect.value;
+        progSelect.addEventListener('change', () => {
+          cfProgSelect.value = progSelect.value;
+        });
       }
     }
 
@@ -386,15 +449,23 @@
       }
     }
 
-    // Tier selection buttons
-    const customAmount = document.getElementById('don-amount');
+    // Tier selection buttons (updates impact callout & pre-fills confirmation amount/currency)
+    const cfAmount = document.getElementById('cf-amount');
+    const cfCurrency = document.getElementById('cf-currency');
     document.querySelectorAll('.tier-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const group = btn.closest('.tier-grid');
         group?.querySelectorAll('.tier-btn').forEach((b) => b.classList.remove('is-active'));
         btn.classList.add('is-active');
-        if (customAmount && btn.dataset.amount) {
-          customAmount.value = btn.dataset.amount;
+        if (btn.dataset.amount) {
+          const raw = btn.dataset.amount.trim();
+          const numMatch = raw.match(/[\d,]+(?:\.\d+)?/);
+          if (cfAmount && numMatch) {
+            cfAmount.value = numMatch[0].replace(/,/g, '');
+          }
+          if (cfCurrency) {
+            cfCurrency.value = /usd|\$/i.test(raw) ? 'USD' : 'ETB';
+          }
         }
         syncActiveImpactCallout();
       });
@@ -402,6 +473,7 @@
 
     // Copy buttons for Bank of Abyssinia details
     document.querySelectorAll('.copy-btn').forEach((btn) => {
+      let resetTimer = null;
       btn.addEventListener('click', async () => {
         const val = btn.dataset.copyValue;
         if (!val) return;
@@ -410,6 +482,8 @@
         } catch (_) {
           const ta = document.createElement('textarea');
           ta.value = val;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
           document.body.appendChild(ta);
           ta.select();
           document.execCommand('copy');
@@ -417,18 +491,117 @@
         }
         const dict = getDict(currentLang);
         const origKey = btn.dataset.i18n;
-        const origText = (origKey && dict[origKey]) || btn.textContent;
+        if (!btn.dataset.origText) {
+          btn.dataset.origText = (origKey && dict[origKey]) || btn.textContent;
+        }
+        const restoreText = (origKey && dict[origKey]) || btn.dataset.origText;
         btn.textContent = dict.don_copied || 'Copied!';
-        setTimeout(() => {
-          btn.textContent = origText;
+        if (resetTimer) clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+          btn.textContent = restoreText;
         }, 1800);
       });
     });
 
-    // Form submit handlers with accessible feedback
+    // Honest Transfer Confirmation Form (Formspree-ready + pre-filled mailto fallback)
+    const confirmForm = document.getElementById('donate-confirm-form');
+    if (confirmForm) {
+      const okBox = document.getElementById('confirm-alert-ok');
+      const infoBox = document.getElementById('confirm-alert-info');
+      const errBox = document.getElementById('confirm-alert-err');
+      const mailtoFallbackBtn = document.getElementById('confirm-mailto-btn');
+      const errMailtoBtn = document.getElementById('confirm-err-mailto-btn');
+      const submitBtn = confirmForm.querySelector('button[type="submit"]');
+
+      function hideAlerts() {
+        [okBox, infoBox, errBox].forEach((b) => b?.classList.remove('is-visible'));
+      }
+
+      function buildMailtoUrl() {
+        const name = document.getElementById('cf-name')?.value.trim() || '';
+        const email = document.getElementById('cf-email')?.value.trim() || '';
+        const amount = document.getElementById('cf-amount')?.value.trim() || '';
+        const currency = document.getElementById('cf-currency')?.value || '';
+        const methodEl = document.getElementById('cf-method');
+        const method = methodEl ? methodEl.options[methodEl.selectedIndex]?.text || methodEl.value : '';
+        const progEl = document.getElementById('cf-program');
+        const program = progEl ? progEl.options[progEl.selectedIndex]?.text || progEl.value : '';
+        const reference = document.getElementById('cf-ref')?.value.trim() || '';
+        const notes = document.getElementById('cf-notes')?.value.trim() || '';
+
+        const subject = encodeURIComponent(`Donation Confirmation — ${amount} ${currency} (${name})`);
+        const lines = [
+          'Hello Wendem Kalid Migbare Senay Foundation Team,',
+          '',
+          'I have completed a donation and would like to confirm receipt and request an official receipt:',
+          '',
+          `Full Name: ${name}`,
+          `Email: ${email}`,
+          `Amount: ${amount} ${currency}`,
+          `Payment Method: ${method}`,
+          `Designated Program: ${program}`,
+          `Transaction Reference / Receipt #: ${reference}`,
+        ];
+        if (notes) lines.push(`Notes: ${notes}`);
+        lines.push('', 'Thank you.');
+        return `mailto:info@wendemkalidfoundation.org?subject=${subject}&body=${encodeURIComponent(lines.join('\n'))}`;
+      }
+
+      confirmForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        hideAlerts();
+        if (!confirmForm.checkValidity()) {
+          confirmForm.reportValidity();
+          return;
+        }
+
+        const actionUrl = confirmForm.getAttribute('action') || '';
+        const isPlaceholder = !actionUrl || actionUrl.includes('YOUR-FORM-ID');
+        const mailtoUrl = buildMailtoUrl();
+
+        if (isPlaceholder) {
+          if (mailtoFallbackBtn) mailtoFallbackBtn.href = mailtoUrl;
+          infoBox?.classList.add('is-visible');
+          infoBox?.setAttribute('tabindex', '-1');
+          infoBox?.focus();
+          return;
+        }
+
+        const dict = getDict(currentLang);
+        const origLabel = submitBtn?.textContent || '';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = dict.don_cf_sending || 'Sending confirmation...';
+        }
+
+        try {
+          const resp = await fetch(actionUrl, {
+            method: 'POST',
+            body: new FormData(confirmForm),
+            headers: { Accept: 'application/json' }
+          });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          okBox?.classList.add('is-visible');
+          okBox?.setAttribute('tabindex', '-1');
+          okBox?.focus();
+          confirmForm.reset();
+        } catch (_) {
+          if (errMailtoBtn) errMailtoBtn.href = mailtoUrl;
+          errBox?.classList.add('is-visible');
+          errBox?.setAttribute('tabindex', '-1');
+          errBox?.focus();
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = origLabel;
+          }
+        }
+      });
+    }
+
+    // Standard form submit handlers with accessible feedback
     [
       { formId: 'newsletter-form', alertId: 'newsletter-alert' },
-      { formId: 'donate-pledge-form', alertId: 'donate-alert' },
       { formId: 'contact-form', alertId: 'contact-alert' }
     ].forEach(({ formId, alertId }) => {
       const form = document.getElementById(formId);

@@ -58,10 +58,12 @@
       });
     });
 
-    document.getElementById('donate-pledge-form')?.addEventListener('submit', function () {
-      track('donation_pledge_submit', {
-        program: document.getElementById('don-program')?.value || 'general',
-        amount: document.getElementById('don-amount')?.value || ''
+    document.getElementById('donate-confirm-form')?.addEventListener('submit', function () {
+      track('donation_confirmation_submit', {
+        program: document.getElementById('cf-program')?.value || 'general',
+        method: document.getElementById('cf-method')?.value || '',
+        currency: document.getElementById('cf-currency')?.value || 'ETB',
+        amount: document.getElementById('cf-amount')?.value || ''
       });
     });
 

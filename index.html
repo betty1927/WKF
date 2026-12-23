@@ -110,19 +110,26 @@
           </li>
           <li class="nav-item"><a class="nav-link" href="contact/" data-i18n="nav_contact">Contact</a></li>
         </ul>
+        <div class="nav-drawer-cta">
+          <a class="btn btn--donate" href="donate/" data-i18n="btn_donate_now">Donate Now</a>
+        </div>
       </nav>
 
       <div class="nav-actions">
         <div class="lang-toggle" role="group" aria-label="Language switcher">
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
-          <button type="button" class="lang-btn" data-lang="am" aria-pressed="false">አማርኛ</button>
+          <button type="button" class="lang-btn" data-lang="am" aria-pressed="false" aria-label="Switch to Amharic"><span class="lang-label-full">አማርኛ</span><span class="lang-label-short" aria-hidden="true">አማ</span></button>
         </div>
         <a class="btn btn--donate btn--sm" href="donate/" data-i18n="btn_donate_now">Donate Now</a>
         <button id="nav-burger" class="nav-burger" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-desktop">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <svg class="icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
         </button>
       </div>
@@ -304,7 +311,7 @@
     <!-- Before & After Transformation Preview -->
     <section class="section">
       <div class="container split split--reverse">
-        <div class="ba-shell" style="padding:18px;">
+        <div class="ba-shell ba-shell--compact">
           <div class="ba-slider-box">
             <img src="assets/images/featured/elderly-before.jpg" alt="Substandard tin and mud housing in Addis Ababa prior to Foundation reconstruction" width="640" height="400">
             <div id="ba-after-wrap" class="ba-after-wrap">
@@ -636,6 +643,14 @@
       </div>
     </div>
   </footer>
+
+  <div class="mobile-donate-bar" role="region" aria-label="Quick donation bar">
+    <div class="mobile-donate-bar__text">
+      <strong data-i18n="brand_title">Wendem Kalid</strong>
+      <span data-i18n="mobile_sms_short">SMS 9200: Send "OK"</span>
+    </div>
+    <a class="btn btn--donate" href="donate/" data-i18n="btn_donate_now">Donate Now</a>
+  </div>
 
   <script src="assets/js/translations.js"></script>
   <script src="assets/js/main.js"></script>

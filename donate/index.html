@@ -32,7 +32,7 @@
   }
   </script>
 </head>
-<body data-page-title-key="title_donate" data-root-prefix="../">
+<body class="page-donate" data-page-title-key="title_donate" data-root-prefix="../">
   <a class="skip-link" href="#main-content" data-i18n="skip_link">Skip to main content</a>
 
   <div class="topbar">
@@ -96,19 +96,26 @@
           </li>
           <li class="nav-item"><a class="nav-link" href="../contact/" data-i18n="nav_contact">Contact</a></li>
         </ul>
+        <div class="nav-drawer-cta">
+          <a class="btn btn--donate" href="#donate-options" data-i18n="btn_donate_now">Donate Now</a>
+        </div>
       </nav>
 
       <div class="nav-actions">
         <div class="lang-toggle" role="group" aria-label="Language switcher">
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
-          <button type="button" class="lang-btn" data-lang="am" aria-pressed="false">አማርኛ</button>
+          <button type="button" class="lang-btn" data-lang="am" aria-pressed="false" aria-label="Switch to Amharic"><span class="lang-label-full">አማርኛ</span><span class="lang-label-short" aria-hidden="true">አማ</span></button>
         </div>
-        <a class="btn btn--donate btn--sm" href="#donate-pledge-form" data-i18n="btn_donate_now">Donate Now</a>
+        <a class="btn btn--donate btn--sm" href="#donate-options" data-i18n="btn_donate_now">Donate Now</a>
         <button id="nav-burger" class="nav-burger" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-desktop">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <svg class="icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
         </button>
       </div>
@@ -130,75 +137,63 @@
       </div>
     </section>
 
-    <section class="section">
+    <section id="donate-options" class="section">
       <div class="container grid-2" style="align-items:start;">
-        <!-- Pledge & Program Designation Form -->
+        <!-- Step 1: Impact Estimator & Program Designation (No fake email/payment submission) -->
         <div class="form-card">
+          <span class="eyebrow" data-i18n="don_step1_badge">Step 1 • Estimate Your Impact</span>
           <h2 data-i18n="don_form_h2">Choose Your Support Focus</h2>
-          <form id="donate-pledge-form" novalidate>
-            <div class="form-group">
-              <label for="don-program" data-i18n="don_prog_lbl">Designate Program</label>
-              <select id="don-program" class="form-control">
-                <option value="general">Where Most Needed (General Operations)</option>
-                <option value="shelter">Shelter &amp; Daily Essentials (600+ Residents)</option>
-                <option value="training">Rehabilitation &amp; Vocational Training</option>
-                <option value="mothers">Nurturing Care for Mothers &amp; Children (100+)</option>
-                <option value="health">Comprehensive Health &amp; Diagnostics</option>
-                <option value="elderly-homes">150 Elderly Homes Renovation Project</option>
-                <option value="outreach">Ramadan Iftar, Eid &amp; Community Outreach</option>
-              </select>
-            </div>
 
-            <div class="form-group">
-              <label data-i18n="don_freq_lbl">Contribution Frequency</label>
-              <div class="tier-grid" style="grid-template-columns:1fr 1fr;">
-                <button type="button" class="tier-btn is-active" data-i18n="don_once">One-Time Gift</button>
-                <button type="button" class="tier-btn" data-i18n="don_monthly">Monthly Supporter</button>
-              </div>
-            </div>
+          <div class="form-group">
+            <label for="don-program" data-i18n="don_prog_lbl">Designate Program</label>
+            <select id="don-program" class="form-control">
+              <option value="general">Where Most Needed (General Operations)</option>
+              <option value="shelter">Shelter &amp; Daily Essentials (600+ Residents)</option>
+              <option value="training">Rehabilitation &amp; Vocational Training</option>
+              <option value="mothers">Nurturing Care for Mothers &amp; Children (100+)</option>
+              <option value="health">Comprehensive Health &amp; Diagnostics</option>
+              <option value="elderly-homes">150 Elderly Homes Renovation Project</option>
+              <option value="outreach">Ramadan Iftar, Eid &amp; Community Outreach</option>
+            </select>
+          </div>
 
-            <div class="form-group">
-              <label data-i18n="don_amount_lbl">Suggested Impact Tiers</label>
-              <div id="don-amount-tiers" class="tier-grid">
-                <button type="button" class="tier-btn is-active" data-amount="500 ETB" data-impact-key="don_impact_500">500 ETB</button>
-                <button type="button" class="tier-btn" data-amount="1000 ETB" data-impact-key="don_impact_1000">1,000 ETB</button>
-                <button type="button" class="tier-btn" data-amount="5000 ETB" data-impact-key="don_impact_5000">5,000 ETB</button>
-                <button type="button" class="tier-btn" data-amount="$50 USD" data-impact-key="don_impact_usd50">$50 USD</button>
-                <button type="button" class="tier-btn" data-amount="$150 USD" data-impact-key="don_impact_usd150">$150 USD</button>
-                <button type="button" class="tier-btn" data-amount="$500 USD" data-impact-key="don_impact_usd500">$500 USD</button>
-              </div>
+          <div class="form-group">
+            <label data-i18n="don_freq_lbl">Contribution Frequency</label>
+            <div class="tier-grid tier-grid--freq">
+              <button type="button" class="tier-btn is-active" data-i18n="don_once">One-Time Gift</button>
+              <button type="button" class="tier-btn" data-i18n="don_monthly">Monthly Supporter</button>
             </div>
+          </div>
 
-            <div id="don-impact-callout" class="impact-callout" role="status">
-              <span aria-hidden="true">&#10024;</span>
-              <span id="don-impact-text" data-i18n="don_impact_500">Your donation of 500 ETB provides one youth with two days of safe shelter and nutritious meals.</span>
+          <div class="form-group">
+            <label data-i18n="don_amount_lbl">Suggested Impact Tiers</label>
+            <div id="don-amount-tiers" class="tier-grid">
+              <button type="button" class="tier-btn is-active" data-amount="500 ETB" data-impact-key="don_impact_500">500 ETB</button>
+              <button type="button" class="tier-btn" data-amount="1000 ETB" data-impact-key="don_impact_1000">1,000 ETB</button>
+              <button type="button" class="tier-btn" data-amount="5000 ETB" data-impact-key="don_impact_5000">5,000 ETB</button>
+              <button type="button" class="tier-btn" data-amount="$50 USD" data-impact-key="don_impact_usd50">$50 USD</button>
+              <button type="button" class="tier-btn" data-amount="$150 USD" data-impact-key="don_impact_usd150">$150 USD</button>
+              <button type="button" class="tier-btn" data-amount="$500 USD" data-impact-key="don_impact_usd500">$500 USD</button>
             </div>
+          </div>
 
-            <div class="form-grid">
-              <div class="form-group">
-                <label for="don-amount">Amount</label>
-                <input id="don-amount" class="form-control" type="text" value="500 ETB" required>
-              </div>
-              <div class="form-group">
-                <label for="don-name" data-i18n="con_name_lbl">Full Name</label>
-                <input id="don-name" class="form-control" type="text" required placeholder="Abebe Bikila / Partner Org">
-              </div>
-            </div>
+          <div id="don-impact-callout" class="impact-callout" role="status">
+            <span aria-hidden="true">&#10024;</span>
+            <span id="don-impact-text" data-i18n="don_impact_500">Your donation of 500 ETB provides one youth with two days of safe shelter and nutritious meals.</span>
+          </div>
 
-            <div class="form-group">
-              <label for="don-email" data-i18n="con_email_lbl">Email Address</label>
-              <input id="don-email" class="form-control" type="email" required placeholder="donor@example.org">
-            </div>
+          <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0;" data-i18n="don_impact_note">This selector helps estimate your gift’s impact and pre-fills the transfer confirmation form below. No payment is processed on this page—please complete your gift using a verified channel.</p>
 
-            <p style="font-size:0.88rem;color:var(--text-muted);" data-i18n="don_impact_note">Every contribution—large or small—directly sustains meals, medical screenings, and skill tools at our Kazanchis center.</p>
-            <button type="submit" class="btn btn--donate" style="width:100%;" data-i18n="don_pledge_btn">Submit Donation Pledge / Request Payment Link</button>
-            <div class="secure-badges">
-              <span class="secure-badge">&#128274; <span data-i18n="don_sec_1">Direct Foundation Bank Account</span></span>
-              <span class="secure-badge">&#10003; <span data-i18n="don_sec_2">Verified Ethio Telecom 9200</span></span>
-              <span class="secure-badge">&#128196; <span data-i18n="don_sec_3">Official Tax &amp; Donor Receipt</span></span>
-            </div>
-            <div id="donate-alert" class="alert-success" role="status" data-i18n="don_pledge_ok">Thank you for your generous pledge! Please use the Bank of Abyssinia details or Ethio Telecom 9200 (send OK) shown here, or reach +251 976 757 575 for confirmation and receipt.</div>
-          </form>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <a class="btn btn--donate" href="#international-giving" data-i18n="don_go_intl_btn">Pay Online / International Card (Chapa)</a>
+            <a class="btn btn--outline" href="#receipt-confirmation" data-i18n="don_go_confirm_btn">Confirm Bank / SMS Transfer</a>
+          </div>
+
+          <div class="secure-badges">
+            <span class="secure-badge">&#128274; <span data-i18n="don_sec_1">Direct Foundation Bank Account</span></span>
+            <span class="secure-badge">&#10003; <span data-i18n="don_sec_2">Verified Ethio Telecom 9200</span></span>
+            <span class="secure-badge">&#128196; <span data-i18n="don_sec_3">Official Tax &amp; Donor Receipt</span></span>
+          </div>
         </div>
 
         <!-- Verified Bank Transfer & Mobile Giving Cards -->
@@ -210,7 +205,7 @@
 
           <div class="form-card" style="border-top:5px solid var(--green-primary);">
             <span class="eyebrow">Bank Transfer &amp; International Wire</span>
-            <h2 data-i18n="don_bank_h2">Official Bank Transfer Details (Ethiopia &amp; International SWIFT)</h2>
+            <h2 data-i18n="don_bank_h2">Bank of Abyssinia — Local &amp; International Wire (SWIFT)</h2>
 
             <div class="bank-row">
               <div>
@@ -223,9 +218,17 @@
             <div class="bank-row">
               <div>
                 <div style="font-size:0.82rem;color:var(--text-muted);font-weight:600;">Bank &amp; Branch</div>
-                <strong>Bank of Abyssinia — Habesha Branch</strong>
+                <strong>Bank of Abyssinia (Habesha Branch)</strong>
               </div>
-              <button type="button" class="copy-btn" data-copy-value="Bank of Abyssinia Habesha Branch" data-i18n="don_copy">Copy</button>
+              <button type="button" class="copy-btn" data-copy-value="Bank of Abyssinia (Habesha Branch)" data-i18n="don_copy">Copy</button>
+            </div>
+
+            <div class="bank-row">
+              <div>
+                <div style="font-size:0.82rem;color:var(--text-muted);font-weight:600;">Account Number</div>
+                <strong class="bank-placeholder">[INSERT-VERIFIED-ACCOUNT-NUMBER]</strong>
+              </div>
+              <button type="button" class="copy-btn" data-copy-value="[INSERT-VERIFIED-ACCOUNT-NUMBER]" data-i18n="don_copy">Copy</button>
             </div>
 
             <div class="bank-row">
@@ -239,20 +242,23 @@
             <div class="bank-row">
               <div>
                 <div style="font-size:0.82rem;color:var(--text-muted);font-weight:600;">Bank Address</div>
-                <strong>Bole Road, In-front of Mega Building, Addis Ababa, Ethiopia</strong>
+                <strong>Bole Road, in front of Mega Building, Addis Ababa, Ethiopia</strong>
               </div>
-              <button type="button" class="copy-btn" data-copy-value="Bole Road in-front of Mega Building, Addis Ababa, Ethiopia" data-i18n="don_copy">Copy</button>
+              <button type="button" class="copy-btn" data-copy-value="Bole Road, in front of Mega Building, Addis Ababa, Ethiopia" data-i18n="don_copy">Copy</button>
             </div>
+
+            <p class="placeholder-note" style="margin:12px 0 8px;" data-i18n="don_acct_placeholder_note">Pre-launch placeholder: Replace [INSERT-VERIFIED-ACCOUNT-NUMBER] with the Foundation’s verified Bank of Abyssinia account number before publishing.</p>
+            <p style="font-size:0.86rem;color:var(--text-muted);margin:0;" data-i18n="don_bank_memo">Please include your full name or designated program (e.g., Shelter, Mothers, Elderly Homes) in the transfer memo.</p>
           </div>
 
           <div class="form-card" style="background:var(--green-soft);border-color:var(--green-tint);">
-            <h3>Ethio Telecom SMS Shortcode: <span style="color:var(--green-primary);">9200</span> &amp; Chapa</h3>
-            <p data-i18n="don_chapa_note">Local Online Giving (Chapa) &amp; Ethio Telecom SMS 9200: Send "OK" to 9200 on Ethio Telecom, or contact our team for our direct Chapa payment link.</p>
-            <p style="margin:0;font-weight:700;color:var(--green-deep);">
-              Ethiopia Office: <a href="tel:+251976757575">+251 976 757 575</a> &bull;
-              Mobile: <a href="tel:+251911689100">+251 911 689 100</a> &bull;
-              USA: <a href="tel:+12024398739">+1 202-439-8739</a>
-            </p>
+            <h3>Ethio Telecom SMS Shortcode: <span style="color:var(--green-primary);">9200</span></h3>
+            <p data-i18n="don_chapa_note">Ethio Telecom SMS 9200: Send "OK" to 9200 on Ethio Telecom anywhere in Ethiopia. For online Visa, Mastercard, Telebirr, or CBE Birr checkout, use the International &amp; Online Giving section below.</p>
+            <div class="contact-inline-links" style="color:var(--green-deep);">
+              <a href="tel:+251976757575">Ethiopia Office: +251 976 757 575</a>
+              <a href="tel:+251911689100">Mobile: +251 911 689 100</a>
+              <a href="tel:+12024398739">USA: +1 202-439-8739</a>
+            </div>
           </div>
 
           <div class="transp-badges" style="margin-top:0;">
@@ -264,6 +270,161 @@
             <a class="btn btn--outline" href="../contact/?topic=volunteer" data-i18n="btn_volunteer">Volunteer With Us</a>
             <a class="btn btn--outline" href="../programs/" data-i18n="btn_learn_more">Learn More</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dedicated International Donations Section -->
+    <section id="international-giving" class="section section--alt">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow" data-i18n="don_intl_eyebrow">International &amp; Online Giving</span>
+          <h2 data-i18n="don_intl_h2">Give From Anywhere in the World</h2>
+          <p class="lead" data-i18n="don_intl_sub">Choose a secure online checkout option or send an international wire transfer directly to our Bank of Abyssinia account above.</p>
+        </div>
+
+        <div class="grid-2">
+          <!-- Chapa International Card / Visa & Mastercard -->
+          <div class="form-card intl-card">
+            <span class="eyebrow">Visa &bull; Mastercard &bull; Telebirr &bull; CBE Birr</span>
+            <h3 data-i18n="don_chapa_title">International Card / Visa &amp; Mastercard (via Chapa)</h3>
+            <p style="margin-top:0;" data-i18n="don_chapa_desc">Donate securely by Visa, Mastercard, Telebirr, CBE Birr, or local bank transfer through Chapa checkout.</p>
+            <p class="receipt-note" data-i18n="don_chapa_receipt">Automatic receipt: Your official receipt and payment confirmation email are automatically sent by Chapa immediately after checkout.</p>
+            <div class="intl-card__actions">
+              <!-- Replace https://chapa.link/YOUR-WKF-LINK with the Foundation's verified Chapa payment link before launch -->
+              <a class="btn btn--donate" href="https://chapa.link/YOUR-WKF-LINK" target="_blank" rel="noopener noreferrer" data-i18n="don_chapa_btn">Donate via Chapa</a>
+              <p class="placeholder-note" style="margin:0;" data-i18n="don_chapa_placeholder">Pre-launch placeholder: Replace https://chapa.link/YOUR-WKF-LINK with the Foundation’s verified Chapa checkout URL before launch.</p>
+            </div>
+          </div>
+
+          <!-- Optional PayPal / GoFundMe (International Diaspora) -->
+          <div class="form-card intl-card intl-card--gold">
+            <span class="eyebrow">Optional &bull; Diaspora Giving</span>
+            <h3 data-i18n="don_paypal_title">PayPal / GoFundMe (International Diaspora)</h3>
+            <p style="margin-top:0;" data-i18n="don_paypal_desc">Optional giving channel for international and diaspora supporters wishing to contribute via PayPal or GoFundMe.</p>
+            <p class="receipt-note" data-i18n="don_paypal_receipt">Automatic receipt: Once active, official receipts and confirmation emails are sent automatically by PayPal / GoFundMe immediately after checkout.</p>
+            <div class="intl-card__actions">
+              <!-- Optional: replace this button with an anchor link to the verified PayPal or GoFundMe URL once provided -->
+              <button type="button" class="btn btn--disabled" aria-disabled="true" disabled data-i18n="don_paypal_btn">Verified Link Coming Soon</button>
+              <p class="placeholder-note" style="margin:0;" data-i18n="don_paypal_placeholder">Optional — only activate once the Foundation provides its verified PayPal or GoFundMe URL.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Clear Payment Confirmation / Receipt Step -->
+    <section id="receipt-confirmation" class="section">
+      <div class="container grid-2" style="align-items:start;">
+        <div style="display:grid;gap:20px;">
+          <div>
+            <span class="eyebrow" data-i18n="don_confirm_eyebrow">Step 3 • Payment Confirmation &amp; Receipt</span>
+            <h2 data-i18n="don_confirm_h2">Confirm Your Transfer &amp; Request an Official Receipt</h2>
+            <p class="lead" style="margin-bottom:0;" data-i18n="don_confirm_sub">How receipts work depends on the giving method you used:</p>
+          </div>
+
+          <div class="transp-item">
+            <h3 data-i18n="don_online_rec_t">Online Payments (Chapa / PayPal / GoFundMe)</h3>
+            <p style="margin:0;" data-i18n="don_online_rec_d">No manual confirmation is required. Your official payment receipt and confirmation email are automatically sent by the payment provider immediately after checkout.</p>
+          </div>
+
+          <div class="transp-item transp-item--gold">
+            <h3 data-i18n="don_manual_rec_t">Bank Transfer (ABYSETAA) &amp; SMS 9200</h3>
+            <p style="margin:0;" data-i18n="don_manual_rec_d">Because bank wires and SMS gifts are reconciled manually by our finance team, submit your transfer reference using this form (or email us directly) so we can verify receipt and issue your official Foundation receipt.</p>
+          </div>
+
+          <div class="form-card" style="background:var(--surface-off);">
+            <p style="margin:0 0 12px;font-weight:700;color:var(--text-main);">Direct Email Fallback</p>
+            <a class="btn btn--outline" style="width:100%;" href="mailto:info@wendemkalidfoundation.org?subject=Donation%20Transfer%20Confirmation%20%E2%80%94%20Wendem%20Kalid%20Foundation" data-i18n="don_mailto_fallback_btn">Email Transfer Confirmation Directly</a>
+            <div class="contact-inline-links" style="margin-top:12px;">
+              <a href="mailto:info@wendemkalidfoundation.org">info@wendemkalidfoundation.org</a>
+              <a href="tel:+251976757575">+251 976 757 575</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card" style="border-top:5px solid var(--green-primary);">
+          <h3 data-i18n="don_cf_title">Confirm Your Donation / Request Receipt</h3>
+          <!-- Replace YOUR-FORM-ID with your verified Formspree endpoint ID before launch -->
+          <form id="donate-confirm-form" action="https://formspree.io/f/YOUR-FORM-ID" method="POST" novalidate>
+            <input type="hidden" name="_subject" value="Donation Confirmation / Receipt Request — WKF">
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="cf-name" data-i18n="don_cf_name_lbl">Full Name</label>
+                <input id="cf-name" name="name" class="form-control" type="text" required placeholder="Full Name / Organization">
+              </div>
+              <div class="form-group">
+                <label for="cf-email" data-i18n="don_cf_email_lbl">Email Address</label>
+                <input id="cf-email" name="email" class="form-control" type="email" required placeholder="donor@example.org">
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="cf-amount" data-i18n="don_cf_amount_lbl">Amount Sent</label>
+                <input id="cf-amount" name="amount" class="form-control" type="text" value="500" required placeholder="e.g. 500 or 150">
+              </div>
+              <div class="form-group">
+                <label for="cf-currency" data-i18n="don_cf_currency_lbl">Currency</label>
+                <select id="cf-currency" name="currency" class="form-control" required>
+                  <option value="ETB" selected>ETB (Ethiopian Birr)</option>
+                  <option value="USD">USD (US Dollar)</option>
+                  <option value="EUR">EUR (Euro)</option>
+                  <option value="GBP">GBP (British Pound)</option>
+                  <option value="CAD">CAD (Canadian Dollar)</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="cf-method" data-i18n="don_cf_method_lbl">Payment Method Used</label>
+                <select id="cf-method" name="method" class="form-control" required>
+                  <option value="boa-local">Bank of Abyssinia (Local Transfer)</option>
+                  <option value="boa-swift">Bank of Abyssinia (International Wire — SWIFT ABYSETAA)</option>
+                  <option value="sms-9200">Ethio Telecom SMS 9200 (OK)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cf-program" data-i18n="don_cf_prog_lbl">Designated Program</label>
+                <select id="cf-program" name="program" class="form-control">
+                  <option value="general">Where Most Needed (General Operations)</option>
+                  <option value="shelter">Shelter &amp; Daily Essentials (600+ Residents)</option>
+                  <option value="training">Rehabilitation &amp; Vocational Training</option>
+                  <option value="mothers">Nurturing Care for Mothers &amp; Children (100+)</option>
+                  <option value="health">Comprehensive Health &amp; Diagnostics</option>
+                  <option value="elderly-homes">150 Elderly Homes Renovation Project</option>
+                  <option value="outreach">Ramadan Iftar, Eid &amp; Community Outreach</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="cf-ref" data-i18n="don_cf_ref_lbl">Bank Transaction Reference / Receipt Number</label>
+              <input id="cf-ref" name="reference" class="form-control" type="text" required placeholder="e.g. FT2401234567 or SMS confirmation #">
+            </div>
+
+            <div class="form-group">
+              <label for="cf-notes" data-i18n="don_cf_notes_lbl">Additional Notes (Optional)</label>
+              <textarea id="cf-notes" name="notes" class="form-control" style="min-height:92px;" placeholder="Optional note for our finance team"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary" style="width:100%;" data-i18n="don_cf_submit_btn">Send Confirmation &amp; Request Receipt</button>
+
+            <div id="confirm-alert-ok" class="alert-success" role="status" data-i18n="don_cf_success">Thank you! Your transfer confirmation has been sent to the Foundation team. We will verify it against our bank/SMS records and email your official receipt.</div>
+
+            <div id="confirm-alert-info" class="alert-info" role="status">
+              <p style="margin:0 0 10px;" data-i18n="don_cf_placeholder_msg">Formspree is not connected yet (placeholder endpoint: YOUR-FORM-ID). Nothing was sent automatically. Please click the button below to open your email app with your transfer details pre-filled.</p>
+              <a id="confirm-mailto-btn" class="btn btn--donate btn--sm" href="mailto:info@wendemkalidfoundation.org" data-i18n="don_cf_open_mail_btn">Open Pre-Filled Email Confirmation</a>
+            </div>
+
+            <div id="confirm-alert-err" class="alert-error" role="alert">
+              <p style="margin:0 0 10px;" data-i18n="don_cf_error_msg">We could not send your confirmation automatically right now. Please use the email button below to send your transfer details directly to info@wendemkalidfoundation.org.</p>
+              <a id="confirm-err-mailto-btn" class="btn btn--outline btn--sm" href="mailto:info@wendemkalidfoundation.org" data-i18n="don_cf_open_mail_btn">Open Pre-Filled Email Confirmation</a>
+            </div>
+          </form>
         </div>
       </div>
     </section>
